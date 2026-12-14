@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definitions_Trade" targetNamespace="https://example.com/heroes-of-universe/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:collaboration id="Collaboration_Trade">
+    <bpmn:participant id="Participant_Trade" name="Процесс торговли" processRef="Process_Trade" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Trade" name="Торговля и экипировка" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Trade" />
+    <bpmn:task id="Task_OpenShop" name="Открыть меню магазина">
+      <bpmn:incoming>Flow_0flt0hx</bpmn:incoming>
+      <bpmn:outgoing>Flow_0kov1ud</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_0zycbzq" name="Выбрать товар или уйти?">
+      <bpmn:incoming>Flow_0kov1ud</bpmn:incoming>
+      <bpmn:incoming>Flow_1axln5r</bpmn:incoming>
+      <bpmn:outgoing>Flow_0aujqf2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1t6f37k</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_GoldCheck" name="Достаточно золота?">
+      <bpmn:incoming>Flow_0aujqf2</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_1ni9lon" name="Выход из магазина">
+      <bpmn:incoming>Flow_1t6f37k</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Task_NoGold" name="Сообщить: Недостаточно золота">
+      <bpmn:outgoing>Flow_0flt0hx</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Purchase" name="Списать золото, предмет попадает в инвентарь">
+      <bpmn:outgoing>Flow_1axln5r</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:startEvent id="Start_Trade" name="Взаимодействие с торговцем" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Trade" targetRef="Task_OpenShop" />
+    <bpmn:sequenceFlow id="Flow_0flt0hx" sourceRef="Task_NoGold" targetRef="Task_OpenShop" />
+    <bpmn:sequenceFlow id="Flow_0kov1ud" sourceRef="Task_OpenShop" targetRef="Gateway_0zycbzq" />
+    <bpmn:sequenceFlow id="Flow_1axln5r" sourceRef="Task_Purchase" targetRef="Gateway_0zycbzq" />
+    <bpmn:sequenceFlow id="Flow_0aujqf2" name="Выбрать товар" sourceRef="Gateway_0zycbzq" targetRef="Gateway_GoldCheck" />
+    <bpmn:sequenceFlow id="Flow_1t6f37k" name="Уйти" sourceRef="Gateway_0zycbzq" targetRef="Event_1ni9lon" />
+    <bpmn:sequenceFlow id="Flow_4" name="Нет" sourceRef="Gateway_GoldCheck" targetRef="Task_NoGold" />
+    <bpmn:sequenceFlow id="Flow_6" name="Да" sourceRef="Gateway_GoldCheck" targetRef="Task_Purchase" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Trade">
+    <bpmndi:BPMNPlane id="BPMNPlane_Trade" bpmnElement="Collaboration_Trade">
+      <bpmndi:BPMNShape id="Shape_Participant" bpmnElement="Participant_Trade" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="980" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_OpenShop" bpmnElement="Task_OpenShop">
+        <dc:Bounds x="365" y="270" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0zycbzq_di" bpmnElement="Gateway_0zycbzq" isMarkerVisible="true">
+        <dc:Bounds x="595" y="285" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="641" y="276" width="77" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_GoldCheck" bpmnElement="Gateway_GoldCheck" isMarkerVisible="true">
+        <dc:Bounds x="595" y="155" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="590.5" y="118" width="59" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ni9lon_di" bpmnElement="Event_1ni9lon" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="1052" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1046" y="194.5" width="48" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_NoGold" bpmnElement="Task_NoGold">
+        <dc:Bounds x="355" y="150" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Purchase" bpmnElement="Task_Purchase">
+        <dc:Bounds x="775" y="140" width="150" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Trade" bpmnElement="Start_Trade" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="222" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="197" y="277.5" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="258" y="250" />
+        <di:waypoint x="312" y="250" />
+        <di:waypoint x="312" y="310" />
+        <di:waypoint x="365" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0flt0hx_di" bpmnElement="Flow_0flt0hx">
+        <di:waypoint x="430" y="210" />
+        <di:waypoint x="430" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0kov1ud_di" bpmnElement="Flow_0kov1ud">
+        <di:waypoint x="495" y="310" />
+        <di:waypoint x="595" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1axln5r_di" bpmnElement="Flow_1axln5r">
+        <di:waypoint x="850" y="220" />
+        <di:waypoint x="850" y="310" />
+        <di:waypoint x="645" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0aujqf2_di" bpmnElement="Flow_0aujqf2">
+        <di:waypoint x="620" y="285" />
+        <di:waypoint x="620" y="205" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="531" y="250.5" width="77" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1t6f37k_di" bpmnElement="Flow_1t6f37k">
+        <di:waypoint x="620" y="335" />
+        <di:waypoint x="620" y="400" />
+        <di:waypoint x="920" y="400" />
+        <di:waypoint x="920" y="250" />
+        <di:waypoint x="1052" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="623" y="364.5" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="595" y="180" />
+        <di:waypoint x="505" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="556" y="164" width="19" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="645" y="180" />
+        <di:waypoint x="775" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="665" y="155" width="14" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
