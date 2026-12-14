@@ -3,39 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <title>Герои мироздания — гайдбук</title>
+  <link rel="stylesheet" href="index.css">
 </head>
-  <h2>Расходники</h2>
-  <div class="grid">
-    <div class="card"><img src="assets/items/potion_hp.png"><p>Зелье жизни</p></div>
-    <div class="card"><img src="assets/items/potion_mp.png"><p>Зелье магии</p></div>
-    <div class="card"><img src="assets/items/potion_hp_big.png"><p>Большое зелье жизни</p></div>
-    <div class="card"><img src="assets/items/potion_mp_big.png"><p>Большое зелье магии</p></div>
-    <div class="card"><img src="assets/items/elixir.png"><p>Эликсир</p></div>
-    <div class="card"><img src="assets/items/antidote.png"><p>Антидот</p></div>
-    <div class="card"><img src="assets/items/smoke_bomb.png"><p>Дымовая бомба</p></div>
-    <div class="card"><img src="assets/items/return_stone.png"><p>Камень возврата</p></div>
-  </div>
 <body>
-  <h1>Герои мироздания — гайдбук</h1>
+  <div id="book">
+    <!-- Стр 1: Обложка -->
+    <div class="page cover">
+      <h1>Герои мироздания</h1>
+      <p>Гайдбук · 2 артефакта · 5 боссов + финал (2 фазы)</p>
+    </div>
 
-  <h2>Классы</h2>
-  <div class="grid">
-    <div class="card"><img src="assets/classes/knight.png"><p>Рыцарь</p></div>
-    <div class="card"><img src="assets/classes/monk.png"><p>Монах</p></div>
-    <div class="card"><img src="assets/classes/rogue.png"><p>Вор</p></div>
-    <div class="card"><img src="assets/classes/wizard.png"><p>Волшебник</p></div>
-    <div class="card"><img src="assets/classes/ninja.png"><p>Ниндзя</p></div>
+    <!-- Стр 2: Классы -->
+    <div class="page">
+      <h2>Классы</h2>
+      <div class="grid">
+        <div class="card"><img src="assets/classes/knight.png"><p>Рыцарь</p></div>
+        <div class="card"><img src="assets/classes/monk.png"><p>Монах</p></div>
+        <div class="card"><img src="assets/classes/rogue.png"><p>Вор</p></div>
+        <div class="card"><img src="assets/classes/wizard.png"><p>Волшебник</p></div>
+        <div class="card"><img src="assets/classes/ninja.png"><p>Ниндзя</p></div>
+      </div>
+    </div>
+
+    <!-- Стр 3: Карта -->
+    <div class="page">
+      <h2>Карта мира</h2>
+      <img class="map" src="assets/map/world_map.png" alt="Карта мира">
+      <p class="legend"><span>🟡 Локация</span> <span>🔴 Босс</span> <span>— Дорога</span></p>
+    </div>
+
+    <!-- Стр 4: Боссы -->
+    <div class="page">
+      <h2>Боссы</h2>
+      <div class="grid">
+        <div class="card"><img src="assets/bosses/barbarian.png"><p>Варвар (акт 1)</p></div>
+        <div class="card"><img src="assets/bosses/knight_boss.png"><p>Рыцарь (акт 1)</p></div>
+        <div class="card"><img src="assets/bosses/slime.png"><p>Слизь (акт 2)</p></div>
+        <div class="card"><img src="assets/bosses/vampire.png"><p>Вампир (акт 2)</p></div>
+        <div class="card"><img src="assets/bosses/cultist.png"><p>Тёмный культист (акт 3)</p></div>
+        <div class="card"><img src="assets/bosses/mage_phase1.png"><p>Маг — фаза 1</p></div>
+        <div class="card"><img src="assets/bosses/biomass_phase2.png"><p>Биомасса — фаза 2</p></div>
+      </div>
+    </div>
+
+    <!-- Стр 5: Расходники -->
+    <div class="page">
+      <h2>Расходники</h2>
+      <div class="grid">
+        <div class="card item"><img src="assets/items/potion_hp.png"><p>Зелье жизни</p></div>
+        <div class="card item"><img src="assets/items/potion_mp.png"><p>Зелье магии</p></div>
+        <div class="card item"><img src="assets/items/potion_hp_big.png"><p>Большое зелье жизни</p></div>
+        <div class="card item"><img src="assets/items/potion_mp_big.png"><p>Большое зелье магии</p></div>
+        <div class="card item"><img src="assets/items/elixir.png"><p>Эликсир</p></div>
+        <div class="card item"><img src="assets/items/antidote.png"><p>Антидот</p></div>
+        <div class="card item"><img src="assets/items/smoke_bomb.png"><p>Дымовая бомба</p></div>
+        <div class="card item"><img src="assets/items/return_stone.png"><p>Камень возврата</p></div>
+      </div>
+    </div>
+
+    <!-- Стр 6: Снаряжение (можно расширить) -->
+    <div class="page">
+      <h2>Снаряжение (кратко)</h2>
+      <p>Ржавый меч, Стальной меч, Клинок героя...</p>
+      <p>Кожаная туника, Лёгкая мантия, Кольчуга...</p>
+    </div>
   </div>
 
-  <h2>Боссы</h2>
-  <div class="grid">
-    <div class="card"><img src="assets/bosses/barbarian.png"><p>Варвар (акт 1)</p></div>
-    <div class="card"><img src="assets/bosses/knight_boss.png"><p>Рыцарь (акт 1)</p></div>
-    <div class="card"><img src="assets/bosses/slime.png"><p>Слизь (акт 2)</p></div>
-    <div class="card"><img src="assets/bosses/vampire.png"><p>Вампир (акт 2)</p></div>
-    <div class="card"><img src="assets/bosses/cultist.png"><p>Тёмный культист (акт 3)</p></div>
-    <div class="card"><img src="assets/bosses/mage_phase1.png"><p>Маг — фаза 1</p></div>
-    <div class="card"><img src="assets/bosses/biomass_phase2.png"><p>Биомасса — фаза 2</p></div>
-  </div>
+  <!-- StPageFlip -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js"></script>
+  <script src="book.js"></script>
 </body>
 </html>
