@@ -1,0 +1,16 @@
+body { font-family: monospace; background: #111; color: #eee; padding: 24px; }
+h1, h2 { color: #ffd166; }
+.grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.card { background: #1e1e2a; padding: 12px; border-radius: 8px; text-align: center; }
+.card img { image-rendering: pixelated; width: 128px; height: 128px; }
+.card p { margin: 8px 0 0; font-size: 14px; }
+.card.item img { width: 64px; height: 64px; }
+.card img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  width: 128px;
+  height: 128px;
+  background: #151520;      /* лёгкая подложка, чтобы контур читался */
+  border: 1px solid #2a2a3a;
+}
+.card.item img { width: 64px; height: 64px; }
