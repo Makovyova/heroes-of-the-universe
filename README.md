@@ -28,6 +28,7 @@ python tools/generate_art.py
 
 ## 3. Структура репозитория
 
+```
 heroes-of-the-universe/
 ├── README.md
 ├── data/
@@ -48,6 +49,9 @@ heroes-of-the-universe/
 └── tools/
 ├── assets-spec.md
 └── generate_art.py
+```
+
+
 
 ## 4. `assets-spec.md` — стартовый список спрайтов
 
