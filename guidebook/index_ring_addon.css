@@ -1,0 +1,72 @@
+/* ==== КОЛЬЦО ЛОКАЦИЙ ВОКРУГ КНИГИ =================================
+   Как подключить:
+   1) Вставь этот блок в конец index.css.
+   2) Оберни #book в разметку из ring_demo.html (блок .orbit).
+   3) Замени <div class="swatch"> на <img src="assets/locations/L-0X.png">.
+   4) Добавь в book.js авто-масштаб (см. кольцо-скрипт из ответа).
+   ================================================================== */
+
+body { overflow-x: auto; }
+
+.orbit {
+  position: relative;
+  width: 1500px;
+  height: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+}
+
+/* Пунктирная орбита позади плиток: 2 * rx и 2 * ry */
+.orbit-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1300px;   /* 2 * rx, rx = 650 */
+  height: 860px;   /* 2 * ry, ry = 430 */
+  transform: translate(-50%, -50%);
+  border: 2px dashed rgba(250, 248, 240, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-tile {
+  position: absolute;
+  width: 96px;
+  margin: -48px;          /* центр плитки ровно на своей точке орбиты */
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s steps(3);
+}
+
+.orbit-tile:hover { transform: scale(1.12); }
+
+/* Пока нет своих картинок — цветная заглушка .swatch.
+   Потом просто замени на <img src="assets/locations/L-0X.png"> */
+.orbit-tile .swatch,
+.orbit-tile img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid #000;
+  background: #151520;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+.orbit-tile figcaption {
+  margin: 6px 0 0;
+  font-size: 8px;
+  line-height: 1.5;
+  color: #ffd166;
+  text-shadow: 1px 1px #000;
+}
+
+.orbit-tile figcaption span {
+  display: block;
+  font-size: 7px;
+  color: #faf8f0;
+}

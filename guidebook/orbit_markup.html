@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кольцо локаций — фрагмент для index.html</title>
+<style>
+/* Мини-стили только для предпросмотра: при вставке в index.html не нужны,
+   настоящие стили кольца лежат в index_ring_addon.css */
+body { margin:0; font-family:'Press Start 2P', monospace; background:#2472c4; color:#faf8f0;
+       display:flex; justify-content:center; align-items:center; min-height:100vh; overflow-x:auto; }
+.orbit { position:relative; width:1500px; height:1000px; display:flex; align-items:center; justify-content:center; }
+.orbit-line { position:absolute; left:50%; top:50%; width:1300px; height:860px; transform:translate(-50%,-50%);
+       border:2px dashed rgba(250,248,240,.35); border-radius:50%; pointer-events:none; }
+.orbit-tile { position:absolute; width:96px; margin:-48px; text-align:center; cursor:pointer; transition:transform .15s steps(3); }
+.orbit-tile:hover { transform:scale(1.12); }
+.orbit-tile .swatch { display:block; width:96px; height:96px; object-fit:cover; image-rendering:pixelated;
+       border:2px solid #000; box-shadow:0 4px 0 rgba(0,0,0,.45); }
+.orbit-tile figcaption { margin:6px 0 0; font-size:8px; line-height:1.5; color:#ffd166; text-shadow:1px 1px #000; }
+.orbit-tile figcaption span { display:block; font-size:7px; color:#faf8f0; }
+.book-slot { width:900px; height:600px; background:#1b4c8a; border:4px solid #10294d;
+       box-shadow:0 20px 50px rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; text-align:center; }
+.book-slot span { font-size:12px; color:#bfe0ff; }
+</style>
+</head>
+<body>
+<!-- ==== КОЛЬЦО ЛОКАЦИЙ ВОКРУГ КНИГИ ==================================
+  Оберни существующий <div id="book">...</div> этим блоком:
+  скопируй всё, что между ЭТО ФРАГМЕНТ, а не страница: вставляй в index.html, но можешь открыть файл для предпросмотра
+<!-- ORBIT START --> и <!-- ORBIT END -->,
+  а на место комментария <div class="book-slot"><span>здесь будет твоя книга #book</span></div> поставь свой <div id="book">.
+  Путь к картинкам: assets/bioms/(L-0X)Имя.jfif — как в папке.
+==================================================================== -->
+<!-- ORBIT START -->
+<div class="orbit" id="orbit">
+  <div class="orbit-line"></div>
+  <div class="book-slot"><span>здесь будет твоя книга #book</span></div>
+  <figure class="orbit-tile" style="left: 750px; top: 70px;" data-page="9">
+    <div class="swatch" style="background: url('assets/bioms/(L-01)City.jfif') center/cover no-repeat, linear-gradient(180deg, #8fa2b8 0%, #4a5a74 100%);"></div>
+    <figcaption>L-01 · Город<span>акт 1</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 1168px; top: 171px;" data-page="9">
+    <div class="swatch" style="background: url('assets/bioms/(L-02)Forest.jfif') center/cover no-repeat, linear-gradient(180deg, #3d8b40 0%, #14421c 100%);"></div>
+    <figcaption>L-02 · Лес<span>акт 1</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 1390px; top: 425px;" data-page="9">
+    <div class="swatch" style="background: url('assets/bioms/(L-03)Plains.jfif') center/cover no-repeat, linear-gradient(180deg, #a8c34a 0%, #4e7a1f 100%);"></div>
+    <figcaption>L-03 · Равнины<span>акт 1</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 1313px; top: 715px;" data-page="9">
+    <div class="swatch" style="background: url('assets/bioms/(L-04)Castle.jfif') center/cover no-repeat, linear-gradient(180deg, #a8adb5 0%, #5c6470 100%);"></div>
+    <figcaption>L-04 · Замок I<span>акт 1</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 972px; top: 904px;" data-page="9">
+    <div class="swatch" style="background: url('assets/bioms/(L-05)Mountains.jfif') center/cover no-repeat, linear-gradient(180deg, #78899b 0%, #37474f 100%);"></div>
+    <figcaption>L-05 · Горы<span>акт 2</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 528px; top: 904px;" data-page="10">
+    <div class="swatch" style="background: url('assets/bioms/(L-06)Caves.jfif') center/cover no-repeat, linear-gradient(180deg, #6a4fb1 0%, #2a1a55 100%);"></div>
+    <figcaption>L-06 · Пещеры<span>акт 2 · гонки</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 187px; top: 715px;" data-page="10">
+    <div class="swatch" style="background: url('assets/bioms/(L-07)Castle.jfif') center/cover no-repeat, linear-gradient(180deg, #54646e 0%, #1e2e35 100%);"></div>
+    <figcaption>L-07 · Замок II<span>акт 2</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 110px; top: 425px;" data-page="10">
+    <div class="swatch" style="background: url('assets/bioms/(L-08)Caves.jfif') center/cover no-repeat, linear-gradient(180deg, #a04a22 0%, #4a1a08 100%);"></div>
+    <figcaption>L-08 · Пещеры-финал<span>акт 3</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 332px; top: 171px;" data-page="10">
+    <div class="swatch" style="background: url('assets/bioms/(L-09)Final_Castle.jfif') center/cover no-repeat, linear-gradient(180deg, #4a3aa8 0%, #12063a 100%);"></div>
+    <figcaption>L-09 · Замок-финал<span>акт 3</span></figcaption>
+  </figure>
+</div>
+<!-- ORBIT END -->
+</body>
+</html>

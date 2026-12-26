@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Герои Мироздания — кольцо локаций (демо)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Press Start 2P', monospace;
+  background: #2472c4;
+  color: #faf8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+/* ==== КОЛЬЦО ЛОКАЦИЙ ВОКРУГ КНИГИ =================================
+   Как подключить:
+   1) Вставь этот блок в конец index.css.
+   2) Оберни #book в разметку из ring_demo.html (блок .orbit).
+   3) Замени <div class="swatch"> на <img src="assets/bioms/(L-0X)Имя.jfif">.
+   4) Добавь в book.js авто-масштаб (см. кольцо-скрипт из ответа).
+   ================================================================== */
+
+body { overflow-x: auto; }
+
+.orbit {
+  position: relative;
+  width: 1500px;
+  height: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+}
+
+/* Пунктирная орбита позади плиток: 2 * rx и 2 * ry */
+.orbit-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1300px;   /* 2 * rx, rx = 650 */
+  height: 860px;   /* 2 * ry, ry = 430 */
+  transform: translate(-50%, -50%);
+  border: 2px dashed rgba(250, 248, 240, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-tile {
+  position: absolute;
+  width: 96px;
+  margin: -48px;          /* центр плитки ровно на своей точке орбиты */
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s steps(3);
+}
+
+.orbit-tile:hover { transform: scale(1.12); }
+
+/* Пока нет своих картинок — цветная заглушка .swatch.
+   Потом просто замени на <img src="assets/bioms/(L-0X)Имя.jfif"> */
+.orbit-tile .swatch,
+.orbit-tile img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid #000;
+  background: #151520;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+.orbit-tile figcaption {
+  margin: 6px 0 0;
+  font-size: 8px;
+  line-height: 1.5;
+  color: #ffd166;
+  text-shadow: 1px 1px #000;
+}
+
+.orbit-tile figcaption span {
+  display: block;
+  font-size: 7px;
+  color: #faf8f0;
+}
+
+/* --- муляж книги вместо #book, чтобы демо открывалось без PageFlip --- */
+.book-mock {
+  width: 900px;
+  height: 600px;
+  background: #1b4c8a;
+  border: 4px solid #10294d;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+.book-mock h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.6;
+  color: #ffd166;
+  text-shadow: 3px 3px #000;
+  letter-spacing: 2px;
+}
+.book-mock p { margin: 0; font-size: 10px; color: #bfe0ff; }
+.hint {
+  margin-top: 10px;
+  font-size: 9px;
+  color: #bfe0ff;
+  text-shadow: 1px 1px #000;
+  text-align: center;
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+
+<div class="orbit" id="orbit">
+  <div class="orbit-line"></div>
+  <div class="book-mock">
+    <h1>ГЕРОИ<br>МИРОЗДАНИЯ</h1>
+    <p>гайдбук · 2 артефакта · 7 боссов</p>
+    <p>(здесь будет #book со St.PageFlip)</p>
+  </div>
+  <figure class="orbit-tile" style="left: 750px; top: 70px;" data-page="9">
+    <div class="swatch" style="background: linear-gradient(180deg, #8fa2b8 0%, #4a5a74 100%);"></div>
+    <figcaption>L-01 · Город<span>акт 1</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 1168px; top: 171px;" data-page="9">
+    <div class="swatch" style="background: linear-gradient(180deg, #3d8b40 0%, #14421c 100%);"></div>
+    <figcaption>L-02 · Лес<span>акт 1</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 1390px; top: 425px;" data-page="9">
+    <div class="swatch" style="background: linear-gradient(180deg, #a8c34a 0%, #4e7a1f 100%);"></div>
+    <figcaption>L-03 · Равнины<span>акт 1</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 1313px; top: 715px;" data-page="9">
+    <div class="swatch" style="background: linear-gradient(180deg, #a8adb5 0%, #5c6470 100%);"></div>
+    <figcaption>L-04 · Замок I<span>акт 1</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 972px; top: 904px;" data-page="9">
+    <div class="swatch" style="background: linear-gradient(180deg, #78899b 0%, #37474f 100%);"></div>
+    <figcaption>L-05 · Горы<span>акт 2</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 528px; top: 904px;" data-page="10">
+    <div class="swatch" style="background: linear-gradient(180deg, #6a4fb1 0%, #2a1a55 100%);"></div>
+    <figcaption>L-06 · Пещеры<span>акт 2 · гонки</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 187px; top: 715px;" data-page="10">
+    <div class="swatch" style="background: linear-gradient(180deg, #54646e 0%, #1e2e35 100%);"></div>
+    <figcaption>L-07 · Замок II<span>акт 2</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 110px; top: 425px;" data-page="10">
+    <div class="swatch" style="background: linear-gradient(180deg, #a04a22 0%, #4a1a08 100%);"></div>
+    <figcaption>L-08 · Пещеры-финал<span>акт 3</span></figcaption>
+  </figure>
+  <figure class="orbit-tile" style="left: 332px; top: 171px;" data-page="10">
+    <div class="swatch" style="background: linear-gradient(180deg, #4a3aa8 0%, #12063a 100%);"></div>
+    <figcaption>L-09 · Замок-финал<span>акт 3</span></figcaption>
+  </figure>
+
+</div>
+
+<p class="hint">Клик по плитке открывает страницу локации: pageFlip.flip(Number(tile.dataset.page))<br>
+Кольцо масштабируется под ширину окна: orbit.style.transform = scale(min(1, innerWidth / 1520)).</p>
+
+<script>
+/* ---- ДЕМО: без PageFlip, просто лог клика ---- */
+function fitOrbit() {
+  var orbit = document.getElementById('orbit');
+  if (!orbit) return;
+  var scale = Math.min(1, window.innerWidth / 1520);
+  orbit.style.transform = 'scale(' + scale + ')';
+}
+window.addEventListener('resize', fitOrbit);
+fitOrbit();
+
+document.querySelectorAll('.orbit-tile').forEach(function (tile) {
+  tile.addEventListener('click', function () {
+    console.log('demo: переход на страницу', Number(tile.dataset.page));
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Герои мироздания — гайдбук</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="book">
+    <!-- Стр 1: Обложка -->
+    <div class="page cover">
+      <h1>Герои мироздания</h1>
+      <p>Гайдбук · 2 артефакта · 5 боссов + финал (2 фазы)</p>
+    </div>
+
+    <!-- Стр 2: Классы -->
+    <div class="page">
+      <h2>Классы</h2>
+      <div class="grid">
+        <div class="card"><img src="assets/classes/knight/knight_3.png"><p>Рыцарь<br><small>Танк · HP 60 · Def 14</small></p></div>
+        <div class="card"><img src="assets/classes/monk/monk_3.png"><p>Монах<br><small>Ближний бой · HP 55 · Def 8</small></p></div>
+        <div class="card"><img src="assets/classes/rogue/rogue_3.png"><p>Вор<br><small>Утилити · HP 40 · Def 6</small></p></div>
+        <div class="card"><img src="assets/classes/wizard/wizard_3.png"><p>Волшебник<br><small>Маг. урон · HP 30 · MP 30 · Def 5</small></p></div>
+        <div class="card"><img src="assets/classes/ninja/ninja_3.png"><p>Ниндзя<br><small>Гибрид · HP 45 · MP 10 · Def 7</small></p></div>
+      </div>
+      <p class="legend">Приёмы: Прикрытие, Контратака · Серия ударов, Медитация · Кража, Поиск ловушек · Огненный шар, Ледяная стрела, Лечение · Двойной удар, Скрытность</p>
+    </div>
+
+    <!-- Стр 3: Карта -->
+    <div class="page">
+      <h2>Карта мира</h2>
+      <img class="map" src="assets/map/world_map.png" alt="Карта мира">
+      <p class="legend"><span>🟡 Локация</span> <span>🔴 Босс</span> <span>— Дорога</span></p>
+    </div>
+
+    <!-- Стр 4: Боссы -->
+    <div class="page">
+      <h2>Боссы</h2>
+      <div class="grid">
+        <div class="card"><img src="assets/bosses/(B-01)barbarian/barbarian_3.png"><p>Варвар (акт 1)<br><small>HP 120 · Atk 12 · «Огненное дыхание»</small></p></div>
+        <div class="card"><img src="assets/bosses/(B-02)knight-boss/knight_boss_3.png"><p>Рыцарь (акт 1)<br><small>HP 180 · Atk 15 · «Контратака»</small></p></div>
+        <div class="card"><img src="assets/bosses/(B-03)slime-boss/slime_boss_3.png"><p>Слизь (акт 2)<br><small>HP 250 · Atk 20 · «Кислотный залп»</small></p></div>
+        <div class="card"><img src="assets/bosses/(B-04)vampire/vampire_3.png"><p>Вампир (акт 2)<br><small>HP 300 · Atk 22 · «Вытягивание HP»</small></p></div>
+        <div class="card"><img src="assets/bosses/(B-05)dark-cultist/cultist_3.png"><p>Тёмный культист (акт 3)<br><small>HP 350 · Atk 25 · «Тёмная волна»</small></p></div>
+        <div class="card"><img src="assets/bosses/(B-06a)dark-mage-phase1/mage_phase1_3.png"><p>Маг — фаза 1<br><small>HP 400 · Atk 28 · «Тёмный шторм»</small></p></div>
+        <div class="card"><img src="assets/bosses/(B-06b)biomass-phase2/biomass_phase2_3.png"><p>Биомасса — фаза 2<br><small>HP 550 · Atk 35 · «Абсолютная тьма»</small></p></div>
+      </div>
+    </div>
+
+    <!-- Стр 5: Расходники -->
+    <div class="page">
+      <h2>Расходники</h2>
+      <div class="grid">
+        <div class="card item"><img src="assets/items/supplies/(P-01)potion-hp/potion_hp_3.png"><p>Зелье жизни<br><small>+30 HP · 50 g</small></p></div>
+        <div class="card item"><img src="assets/items/supplies/(P-02)potion-mp/potion_mp_3.png"><p>Зелье магии<br><small>+20 MP · 60 g</small></p></div>
+        <div class="card item"><img src="assets/items/supplies/(P-03)potion-hp-big/potion_hp_big_3.png"><p>Большое зелье HP<br><small>+80 HP · 150 g</small></p></div>
+        <div class="card item"><img src="assets/items/supplies/(P-04)potion-mp-big/potion_mp_big_3.png"><p>Большое зелье MP<br><small>+50 MP · 180 g</small></p></div>
+        <div class="card item"><img src="assets/items/supplies/(P-05)elixir/elixir_3.png"><p>Эликсир<br><small>Полное восстановление · 500 g</small></p></div>
+        <div class="card item"><img src="assets/items/supplies/(P-06)antidote/antidote_3.png"><p>Антидот<br><small>Снимает отравление · 40 g</small></p></div>
+        <div class="card item"><img src="assets/items/supplies/(P-07)smoke-bomb/smoke_bomb_3.png"><p>Дымовая бомба<br><small>Гарантированный побег · 120 g</small></p></div>
+        <div class="card item"><img src="assets/items/supplies/(P-08)return-stone/return_stone_3.png"><p>Камень возврата<br><small>Возврат в город · 200 g</small></p></div>
+      </div>
+    </div>
+
+    <!-- Стр 6: Оружие (W-01…W-08) -->
+    <div class="page">
+      <h2>Оружие (1–8)</h2>
+      <div class="grid">
+        <div class="card item"><img src="assets/items/weapon/(W-01)rusty-sword/rusty_sword_3.png"><p>Ржавый меч<br><small>Рыцарь · Атака 4</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-02)steel-sword/steel_sword_2.png"><p>Стальной меч<br><small>Рыцарь · Атака 9</small></p></div>
+        <div class="card item"><img src="assets/items/weapon//(W-03)hero-sword/hero_sword_2.png"><p>Клинок героя<br><small>Рыцарь · Атака 16 · +2 Def</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-04)wooden-staff/wooden_staff_2.png"><p>Дубовый посох<br><small>Монах · Атака 3</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-05)iron-staff/iron_staff_2.png"><p>Железный посох<br><small>Монах · Атака 8</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-06)monk-staff/monk_staff_2.png"><p>Посох просветления<br><small>Монах · Атака 14 · +1 медитация</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-07)rusty-dagger/rusty_dagger_2.png"><p>Ржавый кинжал<br><small>Вор · Атака 3</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-08)steel-dagger/steel_dagger_2.png"><p>Стальной кинжал<br><small>Вор · Атака 7</small></p></div>
+      </div>
+    </div>
+
+    <!-- Стр 7: Оружие (W-09…W-15) -->
+    <div class="page">
+      <h2>Оружие (9–15)</h2>
+      <div class="grid">
+        <div class="card item"><img src="assets/items/weapon/(W-09)dark-shadow-dagger/dark_shadow_dagger_2.png"><p>Кинжал тени<br><small>Вор · Атака 13 · +3 Agi</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-10)wooden-wizard-staff/wooden_wizard_staff_2.png"><p>Деревянный посох<br><small>Волшебник · Атака 2</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-11)crystal-staff/crystal_staff_3.png"><p>Посох с кристаллом<br><small>Волшебник · Атака 6 · +5 MP</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-12)archmage-staff/archmage_staff_3.png"><p>Посох архимага<br><small>Волшебник · Атака 11 · +10 MP</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-13)train-katana/train_katana_3.png"><p>Тренировочная катана<br><small>Ниндзя · Атака 4</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-14)steel-katana/steel_katana_3.png"><p>Стальная катана<br><small>Ниндзя · Атака 9</small></p></div>
+        <div class="card item"><img src="assets/items/weapon/(W-15)whirlwind-katana/whirlwind_katana_3.png"><p>Катана вихря<br><small>Ниндзя · Атака 15 · +2 Agi</small></p></div>
+      </div>
+    </div>
+
+    <!-- Стр 8: Броня (A-01…A-08) -->
+    <div class="page">
+      <h2>Броня (1–8)</h2>
+      <div class="grid">
+        <div class="card item"><img src="assets/items/armour/(A-01)laether-tunic/laether_tunic_3.png"><p>Кожаная туника<br><small>Вор, Ниндзя · Def +2</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-02)light-wizard-robe/light_wizard_robe_3.png"><p>Лёгкая мантия<br><small>Волшебник · Def +1 · +2 MP</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-03)monk-robe/monk_robe_3.png"><p>Одежды монаха<br><small>Монах · Def +2</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-04)chainmail-armor/chainmail_armor_3.png"><p>Кольчуга<br><small>Рыцарь · Def +5</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-05)reinforced-leather-armor/reinforced_leather_armor_3.png"><p>Укреплённая кожа<br><small>Вор, Ниндзя · Def +4</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-06)apprentice-robe/apprentice_robe_3.png"><p>Мантия ученика<br><small>Волшебник · Def +3 · +4 MP</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-07)meditation-robe/meditation_robe_3.png"><p>Роба медитации<br><small>Монах · Def +4 · +1 медитация</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-08)steel-plate-armor/steel_plate_armor_3.png"><p>Стальные латы<br><small>Рыцарь · Def +8 · −1 Agi</small></p></div>
+      </div>
+    </div>
+
+    <!-- Стр 9: Броня (A-09…A-16) -->
+    <div class="page">
+      <h2>Броня (9–16)</h2>
+      <div class="grid">
+        <div class="card item"><img src="assets/items/armour/(A-09)shadow-cloak/shadow_cloak_3.png"><p>Плащ тени<br><small>Вор · Def +6 · +2 Agi</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-10)archmage-robe/archmage_robe_3.png"><p>Мантия архимага<br><small>Волшебник · Def +5 · +8 MP</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-11)glowing-monk-armor/glowing_monk_armor_3.png"><p>Доспех просветления<br><small>Монах · Def +7 · +2 Def</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-12)golden-plate-armor/golden_plate_armor_3.png"><p>Золотые латы<br><small>Рыцарь · Def +12 · −2 Agi</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-13)ninja-armor/ninja_armor_3.png"><p>Броня ниндзя<br><small>Ниндзя · Def +6 · +2 Agi</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-14)round-guard-shield/round_guard_shield_3.png"><p>Щит стража<br><small>Рыцарь · Def +3 · Блок +5%</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-15)heavy-tower-shield/heavy_tower_shield_3.png"><p>Тяжёлый щит<br><small>Рыцарь · Def +5 · Блок +10%</small></p></div>
+        <div class="card item"><img src="assets/items/armour/(A-16)simple-cloth-cloak/simple_cloth_cloak_3.png"><p>Лёгкий плащ<br><small>Все, кроме Рыцаря · Def +1</small></p></div>
+      </div>
+    </div>
+
+    <!-- Стр 10: Локации — акт 1 -->
+    <div class="page">
+      <h2>Локации · Акт 1</h2>
+      <div class="grid">
+        <div class="card"><img src="assets/bioms/(L-01)City.jfif"><p>L-01 Город (старт)<br><small>Акт 1 · E-16 · базовые товары</small></p></div>
+        <div class="card"><img src="assets/bioms/(L-02)Forest.jfif"><p>L-02 Лес<br><small>Акт 1 · E-01…E-04, E-15 · 1-й артефакт</small></p></div>
+        <div class="card"><img src="assets/bioms/(L-03)Plains.jfif"><p>L-03 Равнины<br><small>Акт 1 · E-01, E-03, E-13, E-14, E-17 · босс B-01</small></p></div>
+        <div class="card"><img src="assets/bioms/(L-04)Castle.jfif"><p>L-04 Замок (акт 1)<br><small>Акт 1 · E-05, E-11, E-12, E-14 · босс B-02</small></p></div>
+        <div class="card"><img src="assets/bioms/(L-05)Mountains.jfif"><p>L-05 Горы<br><small>Акт 2 · E-07, E-08, E-10, E-13, E-18 · босс B-03</small></p></div>
+      </div>
+    </div>
+
+    <!-- Стр 11: Локации — акты 2–3 -->
+    <div class="page">
+      <h2>Локации · Акты 2–3</h2>
+      <div class="grid">
+        <div class="card"><img src="assets/bioms/(L-06)Caves.jfif"><p>L-06 Пещеры (скрытая локация)<br><small>Акт 2 · E-05, E-06, E-09, E-16, E-17 · гонки на ящерах</small></p></div>
+        <div class="card"><img src="assets/bioms/(L-07)Castle.jfif"><p>L-07 Замок (акт 2)<br><small>Акт 2 · E-05, E-11, E-12, E-14, E-19 · босс B-04</small></p></div>
+        <div class="card"><img src="assets/bioms/(L-08)Caves.jfif"><p>L-08 Пещеры (финал)<br><small>Акт 3 · E-09, E-10, E-18, E-19, E-20 · босс B-05</small></p></div>
+        <div class="card"><img src="assets/bioms/(L-09)Final_Castle.jfif"><p>L-09 Замок (финал)<br><small>Акт 3 · E-09, E-10, E-12, E-18, E-19, E-20 · босс B-06</small></p></div>
+      </div>
+    </div>
+
+    <!-- Стр 12: Формулы -->
+    <div class="page">
+      <h2>Формулы</h2>
+      <div class="grid">
+        <div class="card"><p>F-01 Урон<br><small>max(1, Atk − Def)</small></p></div>
+        <div class="card"><p>F-02 Попадание<br><small>100 − (Agi цели − Agi атак.)/2 − владение</small></p></div>
+        <div class="card"><p>F-03 Побег<br><small>50 + (Agi отряда − Agi врагов)/2 − (HP врагов/HP отряда)×10</small></p></div>
+        <div class="card"><p>F-04 Трусость<br><small>100 − (HP врага/макс. HP врага)×100</small></p></div>
+        <div class="card"><p>F-05 Инициатива<br><small>Agi + Luck/2</small></p></div>
+        <div class="card"><p>F-06 XP за бой<br><small>Σ XP побеждённых врагов</small></p></div>
+        <div class="card"><p>F-07 Gold за бой<br><small>Σ Gold побеждённых врагов</small></p></div>
+        <div class="card"><p>F-08 Дроп<br><small>random(0–255) ∈ диапазон → предмет</small></p></div>
+        <div class="card"><p>F-09 Урон босса<br><small>max(1, Atk босса − Def персонажа)</small></p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- StPageFlip -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js"></script>
+  <script src="book.js"></script>
+</body>
+</html>
